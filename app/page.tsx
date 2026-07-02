@@ -17,6 +17,7 @@ import {
   Sparkles,
   Users,
 } from "lucide-react";
+import ScrollAnimations from "./ScrollAnimations";
 
 const sponsorLogos = [
   ["/logos/desmos.png", "Desmos"],
@@ -70,28 +71,28 @@ const stickyCards = [
     body: "Warm introductions, sponsor packages, pricing strategy, outreach templates, and negotiation coaching.",
     icon: CircleDollarSign,
     className: "cardBlue",
-    rotate: "-8deg",
+    rotate: "-4deg",
   },
   {
     title: "Branding",
     body: "Logo systems, pitch decks, social assets, participant emails, and launch calendars.",
     icon: LayoutGrid,
     className: "cardYellow",
-    rotate: "3deg",
+    rotate: "2deg",
   },
   {
     title: "Planning",
     body: "Run-of-show docs, judging criteria, mentor flows, venue notes, and event-day operations.",
     icon: FileText,
     className: "cardPink",
-    rotate: "10deg",
+    rotate: "4deg",
   },
   {
     title: "Resources",
     body: "Battle-tested templates from hundreds of student hackathons, free forever.",
     icon: Sparkles,
     className: "cardGreen",
-    rotate: "-5deg",
+    rotate: "-3deg",
   },
 ];
 
@@ -120,6 +121,7 @@ const process = [
 export default function Home() {
   return (
     <main>
+      <ScrollAnimations />
       <nav className="topNav" aria-label="Primary navigation">
         <a href="#top" className="brandMark" aria-label="HowToHackathon home">
           <Image src="/howtohackathon.svg" alt="" width={32} height={32} priority />
