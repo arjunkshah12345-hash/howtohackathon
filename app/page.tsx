@@ -5,7 +5,6 @@ import {
   BookOpen,
   Building2,
   CalendarCheck,
-  CheckCircle2,
   ChevronRight,
   CircleDollarSign,
   FileText,
@@ -13,11 +12,9 @@ import {
   LayoutGrid,
   Mail,
   Megaphone,
-  MousePointer2,
   Sparkles,
   Users,
 } from "lucide-react";
-import ScrollAnimations from "./ScrollAnimations";
 
 const sponsorLogos = [
   ["/logos/desmos.png", "Desmos"],
@@ -25,13 +22,6 @@ const sponsorLogos = [
   ["/logos/echo3d.png", "echo3D"],
   ["/logos/jetbrains.png", "JetBrains"],
   ["/logos/yrifellowship.png", "YRI Fellowship"],
-];
-
-const metrics = [
-  ["$2.7M+", "in sponsorships raised"],
-  ["25,000+", "students reached"],
-  ["100+", "hackathons supported"],
-  ["$0", "cost to student organizers"],
 ];
 
 const services = [
@@ -121,7 +111,6 @@ const process = [
 export default function Home() {
   return (
     <main>
-      <ScrollAnimations />
       <nav className="topNav" aria-label="Primary navigation">
         <a href="#top" className="brandMark" aria-label="HowToHackathon home">
           <Image src="/howtohackathon.svg" alt="" width={32} height={32} priority />
@@ -148,11 +137,10 @@ export default function Home() {
             Community of 25,000+ students worldwide
             <ArrowRight size={13} />
           </a>
-          <h1>We help student hackathons thrive at zero cost.</h1>
+          <h1>Build a hackathon people remember.</h1>
           <p className="heroLead">
-            A student-founded non-profit that has helped hackathons raise over
-            $2.7 million in sponsorships. Free branding, funding, and planning
-            support.
+            Free Berkeley-founded support for student organizers raising
+            sponsorships, shaping the brand, and running a polished launch.
           </p>
           <div className="heroActions">
             <a href="mailto:students@howtohackathon.org" className="buttonPrimary">
@@ -163,55 +151,6 @@ export default function Home() {
               Apply for Sponsorship
             </a>
           </div>
-
-          <section className="jasminePreview" aria-label="HowToHackathon support canvas">
-            <div className="previewLeft">
-              <span className="previewPill">
-                <MousePointer2 size={14} />
-                Student support canvas
-              </span>
-              <h2>Berkeley-founded support for teams who want a real event, not a messy weekend.</h2>
-              <ul>
-                <li>
-                  <CheckCircle2 size={17} />
-                  Sponsor package design, warm introductions, and follow-up cadences.
-                </li>
-                <li>
-                  <CheckCircle2 size={17} />
-                  Full visual identity, sponsor-ready pitch decks, and social templates.
-                </li>
-                <li>
-                  <CheckCircle2 size={17} />
-                  Run-of-show, judging, participant communication, and event-day support.
-                </li>
-              </ul>
-              <div className="quoteInput">
-                "We raised $40k in our first event. Zero experience with outreach."
-              </div>
-            </div>
-            <div className="previewRight">
-              <div className="windowChrome">
-                <span />
-                <span />
-                <span />
-              </div>
-              <div className="previewHeroBlock">
-                <Image src="/howtohackathon.svg" alt="" width={80} height={80} />
-                <div>
-                  <p>Origin</p>
-                  <h3>Berkeley-Founded Success Story</h3>
-                </div>
-              </div>
-              <div className="metricGrid">
-                {metrics.map(([value, label]) => (
-                  <div key={label}>
-                    <strong>{value}</strong>
-                    <span>{label}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </section>
         </div>
       </section>
 
