@@ -2,64 +2,21 @@ import Image from "next/image";
 import {
   ArrowRight,
   BadgeDollarSign,
+  BookOpen,
   Building2,
   CalendarCheck,
-  Check,
+  CheckCircle2,
   ChevronRight,
-  Globe2,
+  CircleDollarSign,
+  FileText,
   Handshake,
+  LayoutGrid,
   Mail,
   Megaphone,
+  MousePointer2,
   Sparkles,
   Users,
 } from "lucide-react";
-
-const stats = [
-  { value: "$2.7M+", label: "sponsorships raised" },
-  { value: "25K+", label: "students reached" },
-  { value: "100+", label: "events supported" },
-  { value: "$0", label: "cost to organizers" },
-];
-
-const services = [
-  {
-    kicker: "Funding",
-    title: "Sponsorship Acquisition",
-    text: "Warm sponsor intros, package design, pricing strategy, outreach templates, negotiation coaching, and follow-up systems that close.",
-    icon: BadgeDollarSign,
-    color: "var(--orange)",
-  },
-  {
-    kicker: "Identity",
-    title: "Branding & Marketing",
-    text: "Logo direction, type and color systems, sponsor-ready decks, social templates, email copy, and launch calendars that make student events look funded.",
-    icon: Megaphone,
-    color: "var(--coral)",
-  },
-  {
-    kicker: "Operations",
-    title: "Event Planning Support",
-    text: "Run-of-show templates, judging formats, participant comms, logistics checklists, mentor flows, and day-of support from teams who have done it before.",
-    icon: CalendarCheck,
-    color: "var(--blue)",
-  },
-  {
-    kicker: "Knowledge",
-    title: "Resources Library",
-    text: "Budget sheets, sponsor prospectuses, contracts, hackathon website starters, rubrics, and post-event impact reports. Free forever.",
-    icon: Globe2,
-    color: "var(--green)",
-  },
-];
-
-const hackathons = [
-  ["QubitX", "Research + programming", "550 participants", "/logos/impact/qubitx.png"],
-  ["EduLearn", "Education-focused build weekend", "503 participants", "/logos/impact/edulearnhack.png"],
-  ["Innovate Hacks", "Student-built, student-run", "409 participants", "/logos/impact/innovativehacks.png"],
-  ["CyberHacks", "Bay Area STEM careers", "331 participants", "/logos/impact/cyberhacks.png"],
-  ["MoonHacks", "Beginner engineering event", "1,649 participants", "/logos/impact/moonhacks.png"],
-  ["FinCode Hacks", "Fintech meets builders", "283 participants", "/logos/impact/fincodehacks.png"],
-];
 
 const sponsorLogos = [
   ["/logos/desmos.png", "Desmos"],
@@ -69,129 +26,226 @@ const sponsorLogos = [
   ["/logos/yrifellowship.png", "YRI Fellowship"],
 ];
 
+const metrics = [
+  ["$2.7M+", "in sponsorships raised"],
+  ["25,000+", "students reached"],
+  ["100+", "hackathons supported"],
+  ["$0", "cost to student organizers"],
+];
+
+const services = [
+  {
+    icon: BadgeDollarSign,
+    label: "Funding",
+    title: "Sponsorship Acquisition",
+    body: "We tap a curated network of 200+ corporate sponsors and coach teams on packages, pricing, outreach, negotiation, and follow-up cadences that close.",
+    proof: "$2.7M+ raised for student events",
+  },
+  {
+    icon: Megaphone,
+    label: "Identity",
+    title: "Branding & Marketing",
+    body: "From visual identity to social campaigns, the team builds brand systems that make student hackathons look world-class and drive turnout.",
+    proof: "3x average participant growth after rebrand",
+  },
+  {
+    icon: CalendarCheck,
+    label: "Operations",
+    title: "Event Planning Support",
+    body: "Logistics, schedules, judging formats, participant experience, venue guidance, run-of-show templates, and day-of support from people who have done it before.",
+    proof: "100+ events supported worldwide",
+  },
+  {
+    icon: BookOpen,
+    label: "Knowledge",
+    title: "Resources Library",
+    body: "Budget spreadsheets, sponsor prospectuses, contracts, website starters, judging rubrics, and post-event impact reports ready to use.",
+    proof: "50+ templates ready today",
+  },
+];
+
+const stickyCards = [
+  {
+    title: "Sponsorships",
+    body: "Warm introductions, sponsor packages, pricing strategy, outreach templates, and negotiation coaching.",
+    icon: CircleDollarSign,
+    className: "cardBlue",
+    rotate: "-8deg",
+  },
+  {
+    title: "Branding",
+    body: "Logo systems, pitch decks, social assets, participant emails, and launch calendars.",
+    icon: LayoutGrid,
+    className: "cardYellow",
+    rotate: "3deg",
+  },
+  {
+    title: "Planning",
+    body: "Run-of-show docs, judging criteria, mentor flows, venue notes, and event-day operations.",
+    icon: FileText,
+    className: "cardPink",
+    rotate: "10deg",
+  },
+  {
+    title: "Resources",
+    body: "Battle-tested templates from hundreds of student hackathons, free forever.",
+    icon: Sparkles,
+    className: "cardGreen",
+    rotate: "-5deg",
+  },
+];
+
+const hackathons = [
+  ["QubitX Hacks", "Beginner intro to research and computer programming", "550 participants", "/logos/impact/qubitx.png"],
+  ["EduLearn Hacks", "Education-focused hackathon for student developers", "503 participants", "/logos/impact/edulearnhack.png"],
+  ["Innovate Hacks", "Student-built, student-run. Build what matters.", "409 participants", "/logos/impact/innovativehacks.png"],
+  ["CyberHacks", "Bay Area high schoolers exploring STEM careers", "331 participants", "/logos/impact/cyberhacks.png"],
+  ["MoonHacks", "Beginner hackathon teaching education through engineering", "1,649 participants", "/logos/impact/moonhacks.png"],
+  ["FinCode Hacks", "Where fintech meets student engineering talent", "283 participants", "/logos/impact/fincodehacks.png"],
+];
+
+const testimonials = [
+  ["We raised $40k in our first event. Zero experience with outreach - they walked us through every single step.", "Alex Chen", "HackMIT Organizer"],
+  ["Our hackathon looked completely world-class. Participants kept commenting on how polished everything was.", "Priya Sharma", "HackUCI Co-founder"],
+  ["Went from 50 participants to 400 in one year. Their event planning guidance was the difference-maker.", "Marcus Williams", "HackNC Director"],
+];
+
 const process = [
-  ["Apply", "Tell us about your event. Every application gets reviewed quickly."],
-  ["Match", "Get paired with an advisor who understands your school and region."],
-  ["Build", "Work through sponsorships, branding, logistics, and launch materials."],
-  ["Launch", "Run the event with support on-call before, during, and after."],
+  ["Apply", "Fill out a quick form. Every application is reviewed quickly."],
+  ["Match", "Get assigned a dedicated advisor who knows your school and region."],
+  ["Build", "Work on sponsorships, branding, logistics, and launch materials together."],
+  ["Launch", "Run a world-class event with support on-call throughout."],
 ];
 
 export default function Home() {
   return (
     <main>
-      <nav className="nav">
-        <a className="brand" href="#top" aria-label="HowToHackathon home">
-          <Image src="/howtohackathon.svg" alt="" width={34} height={34} priority />
+      <nav className="topNav" aria-label="Primary navigation">
+        <a href="#top" className="brandMark" aria-label="HowToHackathon home">
+          <Image src="/howtohackathon.svg" alt="" width={32} height={32} priority />
           <span>HowToHackathon</span>
         </a>
-        <div className="navLinks" aria-label="Primary navigation">
+        <div className="navCenter">
           <a href="#services">Services</a>
           <a href="#impact">Impact</a>
           <a href="#sponsors">Sponsors</a>
           <a href="#contact">Contact</a>
         </div>
-        <a className="navCta" href="mailto:students@howtohackathon.org">
+        <a href="mailto:students@howtohackathon.org" className="navAction">
           Get Support
-          <ChevronRight size={16} />
+          <ChevronRight size={15} />
         </a>
       </nav>
 
-      <section id="top" className="hero section">
-        <div className="liquidBackplate" />
-        <div className="heroCopy">
-          <div className="eyebrow">
-            <Sparkles size={15} />
-            Community of 25,000+ student builders
-          </div>
+      <section id="top" className="heroSection">
+        <div className="ambient ambientOne" />
+        <div className="ambient ambientTwo" />
+        <div className="heroInner">
+          <a className="tinyBadge" href="#impact">
+            <Sparkles size={14} />
+            Community of 25,000+ students worldwide
+            <ArrowRight size={13} />
+          </a>
           <h1>We help student hackathons thrive at zero cost.</h1>
-          <p>
-            A student-founded nonprofit helping organizers raise sponsorships,
-            build polished brands, and run world-class events without paying a
-            cent.
+          <p className="heroLead">
+            A student-founded non-profit that has helped hackathons raise over
+            $2.7 million in sponsorships. Free branding, funding, and planning
+            support.
           </p>
           <div className="heroActions">
-            <a className="primaryButton" href="mailto:students@howtohackathon.org">
+            <a href="mailto:students@howtohackathon.org" className="buttonPrimary">
               Apply for Support
-              <ArrowRight size={18} />
+              <ArrowRight size={17} />
             </a>
-            <a className="secondaryButton" href="#sponsors">
-              Sponsor a Hackathon
+            <a href="mailto:sponsors@howtohackathon.org" className="buttonGhost">
+              Apply for Sponsorship
             </a>
           </div>
-        </div>
 
-        <div className="heroPanel glass">
-          <div className="panelHeader">
-            <span>Berkeley-founded support engine</span>
-            <span className="liveDot">Live</span>
-          </div>
-          <div className="signalGrid">
-            {stats.map((stat) => (
-              <div className="signal" key={stat.label}>
-                <strong>{stat.value}</strong>
-                <span>{stat.label}</span>
-              </div>
-            ))}
-          </div>
-          <div className="advisorCard">
-            <div>
-              <p className="miniLabel">Dedicated advisor</p>
-              <h3>From first cold email to closing ceremony.</h3>
-            </div>
-            <div className="avatarWrap">
-              <Image
-                src="/kaushik.png"
-                alt="Kaushik Chandolu"
-                width={76}
-                height={76}
-                priority
-              />
-            </div>
-          </div>
-          <div className="miniChecklist">
-            {["Sponsor deck rewrite", "Warm intro pipeline", "Event-day runbook"].map((item) => (
-              <span key={item}>
-                <Check size={15} />
-                {item}
+          <section className="jasminePreview" aria-label="HowToHackathon support canvas">
+            <div className="previewLeft">
+              <span className="previewPill">
+                <MousePointer2 size={14} />
+                Student support canvas
               </span>
-            ))}
-          </div>
+              <h2>Berkeley-founded support for teams who want a real event, not a messy weekend.</h2>
+              <ul>
+                <li>
+                  <CheckCircle2 size={17} />
+                  Sponsor package design, warm introductions, and follow-up cadences.
+                </li>
+                <li>
+                  <CheckCircle2 size={17} />
+                  Full visual identity, sponsor-ready pitch decks, and social templates.
+                </li>
+                <li>
+                  <CheckCircle2 size={17} />
+                  Run-of-show, judging, participant communication, and event-day support.
+                </li>
+              </ul>
+              <div className="quoteInput">
+                "We raised $40k in our first event. Zero experience with outreach."
+              </div>
+            </div>
+            <div className="previewRight">
+              <div className="windowChrome">
+                <span />
+                <span />
+                <span />
+              </div>
+              <div className="previewHeroBlock">
+                <Image src="/howtohackathon.svg" alt="" width={80} height={80} />
+                <div>
+                  <p>Origin</p>
+                  <h3>Berkeley-Founded Success Story</h3>
+                </div>
+              </div>
+              <div className="metricGrid">
+                {metrics.map(([value, label]) => (
+                  <div key={label}>
+                    <strong>{value}</strong>
+                    <span>{label}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
         </div>
       </section>
 
-      <section className="sponsorStrip section compact" aria-label="Sponsors secured for students">
-        <p>Sponsors secured for student teams</p>
+      <section className="logoStrip" aria-label="Sponsors secured for students">
+        <p>Sponsors secured for students</p>
         <div>
           {sponsorLogos.map(([src, alt]) => (
-            <span className="logoPill" key={alt}>
-              <Image src={src} alt={alt} width={118} height={38} />
+            <span key={alt}>
+              <Image src={src} alt={alt} width={126} height={42} />
             </span>
           ))}
         </div>
       </section>
 
-      <section id="services" className="section split">
-        <div className="sectionIntro">
-          <span className="eyebrow orange">Free services</span>
-          <h2>Every tool you need to run a serious hackathon.</h2>
+      <section id="services" className="stickySection">
+        <div className="sectionHeader centered">
+          <span className="tinyBadge">Everything in one canvas</span>
+          <h2>Stop juggling five different problems.</h2>
           <p>
-            Four core tracks remove the hard parts: money, identity, operations,
-            and repeatable playbooks.
+            Funding, branding, planning, and resources live in one support system
+            for student organizers.
           </p>
         </div>
-        <div className="serviceStack">
-          {services.map((service, index) => {
-            const Icon = service.icon;
+        <div className="stickyStack">
+          {stickyCards.map((card, index) => {
+            const Icon = card.icon;
             return (
-              <article className="serviceCard glass" key={service.title}>
-                <div className="serviceIndex">{String(index + 1).padStart(2, "0")}</div>
-                <div className="serviceIcon" style={{ color: service.color }}>
-                  <Icon size={24} />
-                </div>
+              <article
+                className={`stickyCard ${card.className}`}
+                key={card.title}
+                style={{ rotate: card.rotate, top: `${112 + index * 12}px` }}
+              >
+                <Icon size={64} strokeWidth={1.35} />
                 <div>
-                  <p className="miniLabel">{service.kicker}</p>
-                  <h3>{service.title}</h3>
-                  <p>{service.text}</p>
+                  <h3>{card.title}</h3>
+                  <p>{card.body}</p>
                 </div>
               </article>
             );
@@ -199,38 +253,60 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section process">
-        <div className="sectionIntro centered">
-          <span className="eyebrow">How it works</span>
-          <h2>From application to launch day in weeks.</h2>
+      <section className="flowSection">
+        <div className="sectionHeader centered">
+          <span className="tinyBadge">How it flows</span>
+          <h2>From application to launch day.</h2>
         </div>
-        <div className="processRail">
-          {process.map(([title, text], index) => (
+        <div className="flowGrid">
+          {process.map(([title, body], index) => (
             <article key={title}>
-              <span>{String(index + 1).padStart(2, "0")}</span>
+              <span>{`0${index + 1}`}</span>
               <h3>{title}</h3>
-              <p>{text}</p>
+              <p>{body}</p>
             </article>
           ))}
         </div>
       </section>
 
-      <section id="impact" className="section impact">
-        <div className="sectionIntro">
-          <span className="eyebrow orange">Impact</span>
-          <h2>Student events with real sponsors, real scale, real polish.</h2>
+      <section className="bentoSection">
+        <div className="sectionHeader centered">
+          <span className="tinyBadge">What we offer</span>
+          <h2>Every tool you need to run a great hackathon.</h2>
+          <p>Four core services. Zero cost. No catch.</p>
+        </div>
+        <div className="bentoGrid">
+          {services.map((service, index) => {
+            const Icon = service.icon;
+            return (
+              <article className={index === 0 ? "bentoCard large" : "bentoCard"} key={service.title}>
+                <Icon size={24} />
+                <span>{service.label}</span>
+                <h3>{service.title}</h3>
+                <p>{service.body}</p>
+                <strong>{service.proof}</strong>
+              </article>
+            );
+          })}
+        </div>
+      </section>
+
+      <section id="impact" className="impactSection">
+        <div className="sectionHeader">
+          <span className="tinyBadge">Our impact</span>
+          <h2>Every event we have helped thrive.</h2>
           <p>
-            From first-time organizers to multi-year teams, HowToHackathon has
-            supported 100+ events and helped place millions in sponsorships.
+            From first-time organizers to multi-year hackathons, these teams got
+            sponsorship, branding, and planning support for free.
           </p>
         </div>
         <div className="hackathonGrid">
-          {hackathons.map(([name, text, count, logo]) => (
-            <article className="hackathonCard" key={name}>
+          {hackathons.map(([name, body, count, logo]) => (
+            <article key={name}>
               <Image src={logo} alt="" width={54} height={54} />
               <div>
                 <h3>{name}</h3>
-                <p>{text}</p>
+                <p>{body}</p>
               </div>
               <span>{count}</span>
             </article>
@@ -238,18 +314,34 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="sponsors" className="section sponsorCallout">
-        <div className="calloutGlass">
+      <section className="testimonialSection">
+        <div className="sectionHeader centered">
+          <span className="tinyBadge">Testimonials</span>
+          <h2>Our students' wins speak louder than our claims.</h2>
+        </div>
+        <div className="testimonialGrid">
+          {testimonials.map(([quote, author, role]) => (
+            <article key={author}>
+              <p>"{quote}"</p>
+              <strong>{author}</strong>
+              <span>{role}</span>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section id="sponsors" className="sponsorSection">
+        <div className="sponsorPanel">
           <div>
-            <span className="eyebrow">For companies</span>
+            <span className="tinyBadge">For companies and organizations</span>
             <h2>Reach the engineers of tomorrow, today.</h2>
             <p>
               Sponsor a student hackathon through HowToHackathon and put your
-              brand in front of motivated CS, engineering, and design students.
-              We handle the logistics, accountability, and reporting.
+              brand in front of thousands of motivated CS, engineering, and
+              design students - at any budget.
             </p>
           </div>
-          <div className="tierList" aria-label="Sponsorship tiers">
+          <div className="tierGrid">
             {["Bronze $500-$1,500", "Silver $1,500-$5,000", "Gold $5,000-$15,000", "Enterprise custom"].map((tier) => (
               <span key={tier}>
                 <Handshake size={16} />
@@ -257,43 +349,44 @@ export default function Home() {
               </span>
             ))}
           </div>
-          <a className="primaryButton dark" href="mailto:sponsors@howtohackathon.org">
-            Talk to Sponsors Team
-            <ArrowRight size={18} />
+          <a className="buttonPrimary dark" href="mailto:sponsors@howtohackathon.org">
+            Talk to our team
+            <ArrowRight size={17} />
           </a>
         </div>
       </section>
 
-      <section className="section twoCards">
-        <article className="infoCard">
-          <Users size={28} />
-          <h2>Built by students, for students.</h2>
+      <section className="storySection">
+        <article>
+          <Users size={27} />
+          <h2>We exist so student hackathons do not have to struggle.</h2>
           <p>
-            The volunteer team exists so organizers do not have to struggle
-            through funding, branding, and planning alone.
+            It started with one frustrated UC Berkeley organizer trying to run a
+            first hackathon. Today, the team has supported 100+ events and built
+            a 25,000+ student community.
           </p>
         </article>
-        <article className="infoCard warm">
-          <Building2 size={28} />
-          <h2>Corporate hackathons, fully run.</h2>
+        <article>
+          <Building2 size={27} />
+          <h2>World-class hackathons, built for your business.</h2>
           <p>
-            Internal innovation sprints, developer events, recruiting
-            hackathons, and customer summits backed by the same execution
-            playbook.
+            Internal innovation sprints, external developer events, university
+            recruiting events, and customer summits backed by six years of
+            hackathon execution.
           </p>
         </article>
       </section>
 
-      <footer id="contact" className="footer section">
+      <footer id="contact" className="footer">
         <div>
-          <span className="eyebrow orange">Get in touch</span>
+          <span className="tinyBadge">Get in touch</span>
           <h2>Ready to build something worth remembering?</h2>
           <p>
-            Student organizers, sponsors, partners, and press can reach the team
-            directly. They reply to every message.
+            Student organizers, sponsors, press, and partners can reach the team
+            directly. Real people read every message.
           </p>
         </div>
-        <div className="contactGrid">
+        <div className="contactLinks">
           <a href="mailto:students@howtohackathon.org">
             <Mail size={18} />
             students@howtohackathon.org
