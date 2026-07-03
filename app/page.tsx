@@ -27,6 +27,7 @@ import {
   Trophy,
   Users,
 } from "lucide-react";
+import { Reveal } from "../components/Reveal";
 
 const supportUrl = "https://forms.tleem.org/forms/howtohackathon-student";
 type IconComponent = typeof Users;
@@ -252,6 +253,7 @@ export default function Home() {
         </div>
       </section>
 
+      <Reveal>
       <section id="about" className="aboutSection">
         <div className="sectionHeader">
           <span className="tinyBadge">About us</span>
@@ -278,7 +280,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+      </Reveal>
 
+      <Reveal delay={80}>
       <section className="whySection">
         <div className="sectionHeader centered">
           <span className="tinyBadge">Why us</span>
@@ -308,7 +312,9 @@ export default function Home() {
           ))}
         </div>
       </section>
+      </Reveal>
 
+      <Reveal delay={60}>
       <section id="services" className="bentoSection">
         <div className="sectionHeader centered">
           <span className="tinyBadge">What we offer</span>
@@ -342,7 +348,9 @@ export default function Home() {
           })}
         </div>
       </section>
+      </Reveal>
 
+      <Reveal delay={80}>
       <section className="flowSection">
         <div className="sectionHeader centered">
           <span className="tinyBadge">How it works</span>
@@ -358,7 +366,9 @@ export default function Home() {
           ))}
         </div>
       </section>
+      </Reveal>
 
+      <Reveal delay={60}>
       <section id="impact" className="impactSection">
         <div className="sectionHeader">
           <span className="tinyBadge">Our impact</span>
@@ -389,7 +399,9 @@ export default function Home() {
           ))}
         </div>
       </section>
+      </Reveal>
 
+      <Reveal delay={70}>
       <section className="testimonialSection">
         <div className="sectionHeader centered">
           <span className="tinyBadge">Testimonials</span>
@@ -405,7 +417,9 @@ export default function Home() {
           ))}
         </div>
       </section>
+      </Reveal>
 
+      <Reveal delay={80}>
       <section id="sponsor" className="sponsorSection">
         <div className="sectionHeader centered">
           <span className="tinyBadge">For companies and organizations</span>
@@ -442,7 +456,9 @@ export default function Home() {
           ))}
         </div>
       </section>
+      </Reveal>
 
+      <Reveal delay={60}>
       <section id="corporate" className="corporateSection">
         <div className="sectionHeader">
           <span className="tinyBadge">Corporate hackathons</span>
@@ -480,7 +496,9 @@ export default function Home() {
         </div>
         <p className="pricingNote">All prices are USD. Non-profits and educational institutions receive a 30% discount.</p>
       </section>
+      </Reveal>
 
+      <Reveal delay={70}>
       <section id="team" className="teamSection">
         <div className="teamCard">
           <div>
@@ -494,7 +512,9 @@ export default function Home() {
           <Image src="/kaushik.png" alt="Kaushik Chandolu" width={360} height={360} loading="eager" />
         </div>
       </section>
+      </Reveal>
 
+      <Reveal delay={60}>
       <section className="faqSection">
         <div className="sectionHeader">
           <span className="tinyBadge">Questions</span>
@@ -510,7 +530,9 @@ export default function Home() {
           ))}
         </div>
       </section>
+      </Reveal>
 
+      <Reveal delay={80}>
       <footer id="contact" className="footer">
         <div className="footerCta">
           <span className="tinyBadge">Free for every student organizer</span>
@@ -569,6 +591,7 @@ export default function Home() {
           <span>Privacy Policy · Terms of Service · Cookie Policy</span>
         </div>
       </footer>
+      </Reveal>
     </main>
   );
 }
