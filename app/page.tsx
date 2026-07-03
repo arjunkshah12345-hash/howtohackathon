@@ -383,20 +383,49 @@ export default function Home() {
             <span>100+ total events</span>
           </div>
         </div>
-        <div className="hackathonGrid">
-          {hackathons.map(([name, org, body, tags, prize, count, logo]) => (
-            <article key={name}>
-              <Image src={logo} alt="" width={54} height={54} loading="eager" />
-              <div>
-                <h3>{name}</h3>
-                <small>{org}</small>
-                <p>{body}</p>
-                <em>{tags}</em>
-              </div>
-              <span>{prize || count}</span>
-              {prize && <span>{count}</span>}
-            </article>
-          ))}
+        <div className="impactMarqueeStack">
+          <div className="impactMarqueeRow">
+            <div className="impactMarqueeTrack impactMarqueeTrackLeft">
+              {[...hackathons, ...hackathons].map(([name, org, body, tags, prize, count, logo], index) => (
+                <article className="hackathonWidget" key={`${name}-top-${index}`}>
+                  <div className="hackathonWidgetTop">
+                    <Image src={logo} alt="" width={48} height={48} loading="eager" />
+                    <div>
+                      <h3>{name}</h3>
+                      <small>{org}</small>
+                    </div>
+                  </div>
+                  <p>{body}</p>
+                  <em>{tags}</em>
+                  <div className="hackathonWidgetMeta">
+                    {prize ? <span>{prize}</span> : null}
+                    <span>{count}</span>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+          <div className="impactMarqueeRow">
+            <div className="impactMarqueeTrack impactMarqueeTrackRight">
+              {[...hackathons, ...hackathons].map(([name, org, body, tags, prize, count, logo], index) => (
+                <article className="hackathonWidget" key={`${name}-bottom-${index}`}>
+                  <div className="hackathonWidgetTop">
+                    <Image src={logo} alt="" width={48} height={48} loading="eager" />
+                    <div>
+                      <h3>{name}</h3>
+                      <small>{org}</small>
+                    </div>
+                  </div>
+                  <p>{body}</p>
+                  <em>{tags}</em>
+                  <div className="hackathonWidgetMeta">
+                    {prize ? <span>{prize}</span> : null}
+                    <span>{count}</span>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
       </Reveal>
