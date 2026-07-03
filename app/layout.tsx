@@ -3,7 +3,8 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "HowToHackathon - Free Support for Student Hackathons",
-  description: "Student-founded non-profit support for hackathon organizers. Sponsorships, branding, event planning, and sponsor support at zero cost.",
+  description:
+    "HowToHackathon helps student hackathons raise sponsorships, build polished brands, and run world-class events at zero cost.",
 };
 
 export default function RootLayout({
